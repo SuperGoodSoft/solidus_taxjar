@@ -52,6 +52,13 @@ group :development, :test do
   gem "solidus_dev_support",
     github: "solidusio/solidus_dev_support",
     branch: "main"
+
+  # FIXME:
+  # Chrome 158 and later fail on reset without this unreleased fix. Once a new
+  # version of `capybara` is released to RubyGems, we can use that.
+  gem "capybara",
+    github: "teamcapybara/capybara",
+    ref: "0a1a87bb"
 end
 
 gemspec

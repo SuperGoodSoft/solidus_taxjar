@@ -1,4 +1,4 @@
 --format documentation
 --color
 --require spec_helper
---exclude-pattern "dummy/**/*_spec.rb"
+--exclude-pattern "spec/dummy/**/*_spec.rb"

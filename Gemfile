@@ -15,7 +15,11 @@ git "https://github.com/solidusio/solidus.git", branch: branch do
   end
 end
 
-gem "rails", "~> #{ENV.fetch("RAILS_VERSION", "8.0")}.0"
+rails_version = ENV.fetch("RAILS_VERSION", "8.0")
+gem "rails", "~> #{rails_version}.0"
+
+# Rails 8.0 passes an option to `JSON.generate` that json 3 rejects.
+gem "json", "< 3" if rails_version == "8.0"
 
 # Runtime dependencies of the Solidus storefront.
 gem "importmap-rails"

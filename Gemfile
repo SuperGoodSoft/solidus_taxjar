@@ -15,7 +15,11 @@ git "https://github.com/solidusio/solidus.git", branch: branch do
   end
 end
 
-gem "rails", "~> #{ENV.fetch("RAILS_VERSION", "8.0")}.0"
+rails_version = ENV.fetch("RAILS_VERSION", "8.0")
+gem "rails", "~> #{rails_version}.0"
+
+# Rails 8.0 passes an option to `JSON.generate` that json 3 rejects.
+gem "json", "< 3" if rails_version == "8.0"
 
 # Runtime dependencies of the Solidus storefront.
 gem "importmap-rails"
@@ -48,6 +52,13 @@ group :development, :test do
   gem "solidus_dev_support",
     github: "solidusio/solidus_dev_support",
     branch: "main"
+
+  # FIXME:
+  # Chrome 158 and later fail on reset without this unreleased fix. Once a new
+  # version of `capybara` is released to RubyGems, we can use that.
+  gem "capybara",
+    github: "teamcapybara/capybara",
+    ref: "0a1a87bb"
 end
 
 gemspec

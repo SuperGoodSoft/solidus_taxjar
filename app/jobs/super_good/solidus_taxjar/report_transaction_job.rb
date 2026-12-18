@@ -11,7 +11,9 @@ module SuperGood
           order: order
         )
         begin
-          order_transaction = SuperGood::SolidusTaxjar.reporting.show_or_create_transaction(order)
+          order_transaction = order.with_lock do
+            SuperGood::SolidusTaxjar.reporting.show_or_create_transaction(order)
+          end
           transaction_sync_log.update!(order_transaction: order_transaction, status: :success)
         rescue StandardError => exception
           transaction_sync_log.update!(status: :error, error_message: exception.message)
